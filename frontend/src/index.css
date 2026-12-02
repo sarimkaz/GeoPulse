@@ -1,0 +1,11 @@
+@import "tailwindcss";
+
+@theme {
+  --color-pulse-bg: #09090b;       /* Zinc 950: Deep, neutral dark background */
+  --color-pulse-card: #18181b;     /* Zinc 900: Subtle elevation for cards */
+  --color-pulse-border: #27272a;   /* Zinc 800: Soft, non-distracting borders */
+  --color-pulse-accent: #4f46e5;   /* Indigo 600: Professional, muted primary action */
+  --color-pulse-danger: #e11d48;   /* Rose 600: Softer alert red */
+  --color-pulse-warning: #d97706;  /* Amber 600: Earthy warning orange */
+  --color-pulse-success: #059669;  /* Emerald 600: Calmer success green */
+}

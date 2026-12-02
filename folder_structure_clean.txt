@@ -1,0 +1,67 @@
+geopulse
+|-- backend
+|   |-- models
+|   |   \-- db_models.py
+|   |-- routers
+|   |   |-- copilot.py
+|   |   |-- events.py
+|   |   |-- impact.py
+|   |   |-- intelligence.py
+|   |   |-- narrative.py
+|   |   |-- reality_bot.py
+|   |   \-- reports.py
+|   |-- services
+|   |   |-- ai_classifier.py
+|   |   |-- analysis.py
+|   |   |-- event_detector.py
+|   |   |-- gdelt.py
+|   |   |-- impact_engine.py
+|   |   |-- ingestion.py
+|   |   |-- llm.py
+|   |   |-- news_fetcher.py
+|   |   |-- report_generator.py
+|   |   |-- risk.py
+|   |   \-- serializers.py
+|   |-- config.py
+|   |-- database.py
+|   |-- main.py
+|   \-- requirements.txt
+|-- Favorites
+|   |-- Links
+|   |   \-- desktop.ini
+|   |-- Bing.url
+|   \-- desktop.ini
+|-- frontend
+|   |-- public
+|   |   |-- favicon.svg
+|   |   \-- icons.svg
+|   |-- src
+|   |   |-- api
+|   |   |-- assets
+|   |   |   |-- hero.png
+|   |   |   |-- react.svg
+|   |   |   \-- vite.svg
+|   |   |-- components
+|   |   |   \-- Sidebar.jsx
+|   |   |-- hooks
+|   |   |-- pages
+|   |   |   |-- Copilot.jsx
+|   |   |   |-- Dashboard.jsx
+|   |   |   |-- Events.jsx
+|   |   |   |-- NarrativeAnalysis.jsx
+|   |   |   |-- RealityBot.jsx
+|   |   |   |-- Reports.jsx
+|   |   |   \-- RiskMap.jsx
+|   |   |-- App.css
+|   |   |-- App.jsx
+|   |   |-- index.css
+|   |   \-- main.jsx
+|   |-- .env
+|   |-- .gitignore
+|   |-- eslint.config.js
+|   |-- index.html
+|   |-- package.json
+|   |-- package-lock.json
+|   |-- README.md
+|   \-- vite.config.js
+\-- .env
