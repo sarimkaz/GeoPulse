@@ -536,32 +536,6 @@ python -c "from services import llm; print(llm.chat_json('Return JSON {\"ok\": t
 
 ---
 
-## Known Limitations
-
-- **Headlines, not full articles.** Classification, narrative analysis and fact-checking use titles and outlet metadata only, so nuance is limited.
-- **Estimates, not measurements.** Risk indices, divergence and reliability are model-assisted estimates. No shipping, market or satellite feeds are integrated.
-- **Single news source.** GDELT is free but rate limited and occasionally slow or unavailable; coverage per pull can be partial.
-- **Five mapped theaters.** Events elsewhere appear in feeds but not on the map or hotspots.
-- **No authentication.** API endpoints are open; deploy behind a gateway before exposing publicly.
-- **No migrations.** Tables are created with `create_all`; schema changes to existing tables require manual migration or recreation.
-- **LLM variability.** Outputs can vary between runs and depend on provider quota and availability.
-
----
-
-## Troubleshooting
-
-| Symptom | Likely cause | Fix |
-|---|---|---|
-| `No module named 'apscheduler'` | Virtual environment not active | Activate `venv`, then `pip install -r requirements.txt` |
-| `DATABASE_URL` field required | `.env` not found | Place `.env` in the repo root or `backend/`; run uvicorn from `backend/` |
-| `insufficient_quota` / 429 from OpenAI | No credits on the account | Add billing credits, or switch to `LLM_PROVIDER=gemini` |
-| GDELT 429 / timeouts | Rate limiting or network throttling | Wait, disable `--reload`, set `INGEST_ON_STARTUP=false`, press Refresh Now once |
-| `column ... does not exist` | Old table with the same name exists | Recreate tables: `python -c "from database import engine, Base; import models.db_models; Base.metadata.drop_all(engine); Base.metadata.create_all(engine)"` |
-| Frontend shows "API offline" | Backend not running or wrong URL | Start uvicorn; check `VITE_API_URL`; restart Vite after editing `.env` |
-| Empty dashboard | No successful pull yet | Click Refresh Now and check backend logs |
-
----
-
 ## Roadmap
 
 - Alembic database migrations
@@ -586,29 +560,8 @@ python -c "from services import llm; print(llm.chat_json('Return JSON {\"ok\": t
 
 ---
 
-## Screenshots
-
-<!-- Add images to docs/screenshots/ and keep these file names -->
-
-| Dashboard | Risk Map |
-|---|---|
-| ![Dashboard](docs/screenshots/dashboard.png) | ![Risk Map](docs/screenshots/risk-map.png) |
-
-| Event Detection | Narrative Intelligence |
-|---|---|
-| ![Events](docs/screenshots/events.png) | ![Narrative](docs/screenshots/narrative.png) |
-
-| Reality Bot | Copilot and Reports |
-|---|---|
-| ![Reality Bot](docs/screenshots/reality-bot.png) | ![Copilot](docs/screenshots/copilot.png) |
-
----
-
 ## Author and License
 
 **Sarim Kazmi**: Final-year AI & Data Science Engineering student building full-stack AI and ML applications.
 
-- GitHub: [add link]
-- LinkedIn: [add link]
 
-Released under the **MIT License**.
